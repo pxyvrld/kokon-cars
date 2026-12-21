@@ -17,6 +17,7 @@
 - Lexus RX 450h: SUV, 5 miejsc, automat, rok 2022, duży bagażnik. Idealny na wesela i spotkania firmowe. 500 zł
 - Renault Trafic 8+1: bus 9-osobowy (8 pasażerów + kierowca), automat, diesel, rok 2025, hak, bardzo duży bagażnik. 260 zł
 - Skoda Octavia 4x4: 5 miejsc, automat, diesel, rok 2016, hak. 220 zł
+- Skoda Fabia 1.4: 5 miejsc, manual, benzyna, rok 2013, stan jak nowy, serwisowana na bieżąco. Idealna do miasta i na krótkie trasy. 120 zł
 - Renault Kangoo Maxi: auto dostawcze, manual, diesel, rok 2018, możliwy wynajem na godziny. 150 zł
 - Peugeot Partner: furgon, 3 miejsca, automat, 1.5 diesel. 230 zł
 - Ford Transit: furgon, 2 miejsca, manual, diesel, rok 2024. 250 zł
