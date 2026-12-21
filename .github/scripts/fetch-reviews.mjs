@@ -10,6 +10,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const OUTPUT = new URL('../../data/reviews.json', import.meta.url);
 const SEARCH_QUERY = 'Kokon Cars, Lwowska 62, 37-700 Przemyśl';
+const DEFAULT_PLACE_ID = 'ChIJc8sMPfl5O0cRSPOqTZyvkic'; // Kokon Cars, Lwowska 62 (z kodu mapy Google)
 const { PLACES_API_KEY } = process.env;
 
 if (!PLACES_API_KEY) {
@@ -48,7 +49,7 @@ async function findPlaceId() {
     return match.id;
 }
 
-const placeId = process.env.PLACE_ID || previous?.placeId || await findPlaceId();
+const placeId = process.env.PLACE_ID || previous?.placeId || DEFAULT_PLACE_ID || await findPlaceId();
 
 const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=pl&regionCode=PL`;
 const res = await fetch(url, {
