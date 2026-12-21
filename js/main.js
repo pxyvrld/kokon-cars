@@ -352,3 +352,103 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 });
+// Google Reviews (data/reviews.json aktualizowany przez GitHub Action)
+document.addEventListener('DOMContentLoaded', function() {
+    const grid = document.getElementById('reviewsGrid');
+    if (!grid) return;
+
+    const summary = document.getElementById('reviewsSummary');
+    const writeBtn = document.getElementById('writeReviewBtn');
+    const allBtn = document.getElementById('allReviewsBtn');
+
+    function stars(rating) {
+        const full = Math.round(rating);
+        return '★'.repeat(full) + '☆'.repeat(Math.max(0, 5 - full));
+    }
+
+    function timeAgo(iso) {
+        if (!iso) return '';
+        const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+        if (isNaN(days)) return '';
+        const rtf = new Intl.RelativeTimeFormat('pl', { numeric: 'auto' });
+        if (days < 7) return rtf.format(-days, 'day');
+        if (days < 30) return rtf.format(-Math.floor(days / 7), 'week');
+        if (days < 365) return rtf.format(-Math.floor(days / 30), 'month');
+        return rtf.format(-Math.floor(days / 365), 'year');
+    }
+
+    function pluralOpinie(n) {
+        if (n === 1) return 'opinia';
+        const lastDigit = n % 10, lastTwo = n % 100;
+        if (lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'opinie';
+        return 'opinii';
+    }
+
+    function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function reviewCard(review) {
+        const card = el('article', 'review-card');
+
+        const header = el('div', 'review-header');
+        const avatar = el('div', 'review-avatar', (review.author || '?').trim().charAt(0).toUpperCase());
+        avatar.setAttribute('aria-hidden', 'true');
+
+        const meta = el('div', 'review-meta');
+        const name = review.authorUri ? el('a', 'review-author', review.author) : el('span', 'review-author', review.author);
+        if (review.authorUri) {
+            name.href = review.authorUri;
+            name.target = '_blank';
+            name.rel = 'noopener nofollow';
+        }
+        meta.append(name, el('span', 'review-date', timeAgo(review.publishTime)));
+        header.append(avatar, meta, el('i', 'fab fa-google review-google'));
+
+        const starsEl = el('div', 'review-stars', stars(review.rating));
+        starsEl.setAttribute('role', 'img');
+        starsEl.setAttribute('aria-label', `Ocena ${review.rating} na 5`);
+
+        const text = el('p', 'review-text', review.text);
+        card.append(header, starsEl, text);
+
+        // Przycisk "Czytaj więcej" tylko dla długich opinii
+        requestAnimationFrame(function() {
+            if (text.scrollHeight > text.clientHeight + 2) {
+                const more = el('button', 'review-more', 'Czytaj więcej');
+                more.type = 'button';
+                more.addEventListener('click', function() {
+                    const expanded = card.classList.toggle('expanded');
+                    more.textContent = expanded ? 'Zwiń' : 'Czytaj więcej';
+                });
+                card.appendChild(more);
+            }
+        });
+
+        return card;
+    }
+
+    fetch('/data/reviews.json', { cache: 'no-cache' })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+            if (!data) return;
+
+            if (data.writeReviewUri && writeBtn) writeBtn.href = data.writeReviewUri;
+            if (data.googleMapsUri && allBtn) allBtn.href = data.googleMapsUri;
+
+            if (data.rating && data.userRatingCount) {
+                document.getElementById('reviewsScore').textContent = data.rating.toFixed(1).replace('.', ',');
+                document.getElementById('reviewsStars').textContent = stars(data.rating);
+                document.getElementById('reviewsCount').textContent = `${data.userRatingCount} ${pluralOpinie(data.userRatingCount)} w Google`;
+                summary.hidden = false;
+            }
+
+            (data.reviews || []).forEach(function(review) {
+                grid.appendChild(reviewCard(review));
+            });
+        })
+        .catch(function() { /* bez opinii zostają same przyciski */ });
+});

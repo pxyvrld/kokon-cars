@@ -64,6 +64,18 @@ The project includes:
 - ✅ Semantic HTML5 with proper heading hierarchy
 - ✅ Alt tags and width/height for images
 - ✅ Lazy loading
+- ✅ FAQ section + FAQPage schema, `llms.txt` for AI assistants, image sitemap
+
+## ⭐ Google reviews
+
+The reviews section reads `data/reviews.json`, refreshed daily by `.github/workflows/reviews.yml`
+(Google Places API (New), max 5 reviews returned by Google). Setup:
+
+1. Google Cloud: enable **Places API (New)** and create an API key restricted to that API.
+2. Repo → Settings → Secrets and variables → Actions:
+   - secret `PLACES_API_KEY` = the API key
+   - variable `PLACE_ID` = the Kokon Cars Place ID (`ChIJ...`)
+3. Actions → "Aktualizacja opinii Google" → Run workflow.
 
 ## 📞 Contact
 
@@ -79,4 +91,4 @@ The project includes:
 ---
 
 **Author**: [@pxyvrld](https://github.com/pxyvrld)  
-**Last updated**: June 2026
+**Last updated**: December 2026
