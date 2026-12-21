@@ -498,7 +498,7 @@ a.review-author:hover {
 
 .review-date {
     font-size: 0.85rem;
-    color: #888;
+    color: #6c757d;
 }
 
 .review-google {
@@ -583,7 +583,7 @@ a.review-author:hover {
 
 .reviews-attribution {
     text-align: center;
-    color: #999;
+    color: #5c636a;
     font-size: 0.8rem;
     margin: 1.5rem 0 0;
 }
@@ -847,7 +847,6 @@ a.review-author:hover {
     background: #1a1a1a;
     color: #999;
     padding: 1.5rem 0;
-    opacity: 0.7;
 }
 
 .footer-bottom {
@@ -856,13 +855,13 @@ a.review-author:hover {
 }
 
 .footer-bottom a {
-    color: #8B1538;
+    color: #f07a99;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .footer-bottom a:hover {
-    color: #B91E4A;
+    color: #ffa3bb;
 }
 
 /* Scroll to top button */
@@ -1399,12 +1398,12 @@ a.review-author:hover {
 }
 
 .footer .privacy-link {
-    color: #8B1538 !important;
+    color: #f07a99 !important;
     text-decoration: none !important;
 }
 
 .footer .privacy-link:hover {
-    color: #B91E4A !important;
+    color: #ffa3bb !important;
     text-decoration: none !important;
 }
 

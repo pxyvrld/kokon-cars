@@ -15,8 +15,6 @@ concurrency:
 
 jobs:
   update:
-    # Nie uruchamiaj, dopóki nie ustawiono zmiennej PLACE_ID (Settings → Secrets and variables → Actions)
-    if: vars.PLACE_ID != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +27,12 @@ jobs:
         env:
           PLACES_API_KEY: ${{ secrets.PLACES_API_KEY }}
           PLACE_ID: ${{ vars.PLACE_ID }}
-        run: node .github/scripts/fetch-reviews.mjs
+        run: |
+          if [ -z "$PLACES_API_KEY" ]; then
+            echo "::notice::Brak sekretu PLACES_API_KEY – pomijam (Settings → Secrets and variables → Actions)."
+            exit 0
+          fi
+          node .github/scripts/fetch-reviews.mjs
 
       - name: Commit i przebudowa strony
         env:

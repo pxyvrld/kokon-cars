@@ -452,3 +452,19 @@ document.addEventListener('DOMContentLoaded', function() {
         })
         .catch(function() { /* bez opinii zostają same przyciski */ });
 });
+
+// Brands marquee: duplikaty logotypów dokładamy w JS, żeby w HTML nie było pustych altów
+document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('.brands-track');
+    if (!track) return;
+
+    const originals = Array.from(track.children);
+    for (let copy = 0; copy < 5; copy++) {
+        originals.forEach(function(item) {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('img').forEach(function(img) { img.alt = ''; });
+            track.appendChild(clone);
+        });
+    }
+});
