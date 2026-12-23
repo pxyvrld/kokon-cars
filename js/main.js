@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const hash = this.getAttribute('href');
+            const target = hash.length > 1 ? document.querySelector(hash) : null;
             if (target) {
                 const offsetTop = target.offsetTop;
                 window.scrollTo({
@@ -33,15 +34,6 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-});
-
-// Loading animation for page
-window.addEventListener('load', function() {
-    document.body.style.opacity = '0';
-    setTimeout(() => {
-        document.body.style.transition = 'opacity 0.5s ease-in-out';
-        document.body.style.opacity = '1';
-    }, 100);
 });
 
 // Scroll-to-top button visibility (throttled via rAF)
@@ -73,12 +65,17 @@ if (scrollTopBtn) {
 }
 
 // Cookie Consent & Google Analytics
+// v2: zgoda obejmuje też opinie z Google, więc pytamy ponownie
+const CONSENT_KEY = 'cookieConsentV2';
+
 document.addEventListener('DOMContentLoaded', function() {
     const cookieBanner = document.getElementById('cookieBanner');
     const acceptBtn = document.getElementById('acceptCookies');
     const declineBtn = document.getElementById('declineCookies');
 
-    const cookieConsent = localStorage.getItem('cookieConsent');
+    if (!cookieBanner) return;
+
+    const cookieConsent = localStorage.getItem(CONSENT_KEY);
 
     if (!cookieConsent) {
         setTimeout(() => {
@@ -89,7 +86,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     acceptBtn.addEventListener('click', function() {
-        localStorage.setItem('cookieConsent', 'accepted');
+        localStorage.setItem(CONSENT_KEY, 'accepted');
+        document.dispatchEvent(new Event('cookies-accepted'));
         cookieBanner.classList.remove('show');
         loadGoogleAnalytics();
 
@@ -99,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     declineBtn.addEventListener('click', function() {
-        localStorage.setItem('cookieConsent', 'declined');
+        localStorage.setItem(CONSENT_KEY, 'declined');
         cookieBanner.classList.remove('show');
         
         setTimeout(() => {
@@ -124,6 +122,13 @@ function loadGoogleAnalytics() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
     document.head.appendChild(script);
 }
+
+// Kliknięcia w telefon i WhatsApp jako zdarzenia GA4 (tylko po zgodzie na cookies)
+document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[href^="tel:"], a[href^="https://wa.me/"]');
+    if (!link || !window.gtag) return;
+    gtag('event', link.href.startsWith('tel:') ? 'click_phone' : 'click_whatsapp', { page_path: location.pathname });
+});
 
 // Hamburger Menu
 document.addEventListener('DOMContentLoaded', function() {
@@ -167,12 +172,17 @@ document.addEventListener('DOMContentLoaded', function() {
     const privacyLinkFooter = document.getElementById('privacyLinkFooter');
     const privacyClose = document.getElementById('privacyClose');
 
+    // Podstrony linkują do polityki przez /#polityka-prywatnosci
+    if (!privacyModal) return;
+
     function openPrivacyModal(e) {
-        e.preventDefault();
+        if (e) e.preventDefault();
         privacyModal.classList.add('show');
         privacyModal.style.display = 'flex';
         document.body.style.overflow = 'hidden';
     }
+
+    if (location.hash === '#polityka-prywatnosci') openPrivacyModal();
 
     function closePrivacyModal() {
         privacyModal.classList.remove('show');
@@ -351,4 +361,98 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     });
+});
+
+// Opinie na żywo z Google (Places UI Kit). Regulamin Google zabrania zapisywania opinii
+// u siebie, dlatego ładuje je przeglądarka. Klucz jest publiczny, więc w Google Cloud
+// musi mieć ograniczenie do domeny kokon-cars.pl oraz do Maps JavaScript API i Places UI Kit.
+const GOOGLE_MAPS_API_KEY = 'AIzaSyBT2cBVfyeSBPQqab0elzliBu14oWhAG8k';
+const GOOGLE_PLACE_ID = 'ChIJc8sMPfl5O0cRSPOqTZyvkic';
+
+document.addEventListener('DOMContentLoaded', function() {
+    const box = document.getElementById('googleReviews');
+    const button = document.getElementById('loadReviewsBtn');
+    if (!box || !button || !GOOGLE_MAPS_API_KEY) return;
+
+    let started = false;
+
+    // Przy błędzie zostają same przyciski prowadzące do Google
+    function fail() {
+        box.hidden = true;
+        box.replaceChildren();
+    }
+
+    async function render() {
+        try {
+            await google.maps.importLibrary('places');
+            const details = document.createElement('gmp-place-details');
+            const request = document.createElement('gmp-place-details-place-request');
+            request.setAttribute('place', GOOGLE_PLACE_ID);
+            details.append(
+                request,
+                document.createElement('gmp-place-name'),
+                document.createElement('gmp-place-rating'),
+                document.createElement('gmp-place-reviews')
+            );
+            details.addEventListener('gmp-error', fail);
+            box.appendChild(details);
+            box.hidden = false;
+        } catch (err) {
+            fail();
+        }
+    }
+
+    function load() {
+        if (started) return;
+        started = true;
+        button.hidden = true;
+        window.gm_authFailure = fail;
+        window.initKokonReviews = render;
+
+        const script = document.createElement('script');
+        script.async = true;
+        script.onerror = fail;
+        script.src = 'https://maps.googleapis.com/maps/api/js?' + new URLSearchParams({
+            key: GOOGLE_MAPS_API_KEY,
+            v: 'weekly',
+            loading: 'async',
+            libraries: 'places',
+            language: 'pl',
+            region: 'PL',
+            callback: 'initKokonReviews'
+        });
+        document.head.appendChild(script);
+    }
+
+    // Po zgodzie ładujemy dopiero, gdy sekcja zbliża się do ekranu
+    function loadWhenNear() {
+        const near = new IntersectionObserver(function(entries) {
+            if (entries.some(entry => entry.isIntersecting)) {
+                near.disconnect();
+                load();
+            }
+        }, { rootMargin: '400px' });
+        near.observe(document.getElementById('reviews'));
+    }
+
+    button.hidden = false;
+    button.addEventListener('click', load);
+    if (localStorage.getItem(CONSENT_KEY) === 'accepted') loadWhenNear();
+    document.addEventListener('cookies-accepted', loadWhenNear);
+});
+
+// Brands marquee: duplikaty logotypów dokładamy w JS, żeby w HTML nie było pustych altów
+document.addEventListener('DOMContentLoaded', function() {
+    const track = document.querySelector('.brands-track');
+    if (!track) return;
+
+    const originals = Array.from(track.children);
+    for (let copy = 0; copy < 5; copy++) {
+        originals.forEach(function(item) {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('img').forEach(function(img) { img.alt = ''; });
+            track.appendChild(clone);
+        });
+    }
 });

@@ -56,7 +56,6 @@ html {
     justify-content: center;
     gap: 1.5rem;
     margin-bottom: 2rem;
-    animation: fadeInUp 1s ease;
 }
 
 .logo-image {
@@ -74,13 +73,11 @@ html {
     font-size: 2.5rem;
     font-weight: 600;
     margin-bottom: 1.5rem;
-    animation: fadeInUp 1s ease 0.3s both;
 }
 
 .hero p {
     font-size: 1.3rem;
     margin-bottom: 2rem;
-    animation: fadeInUp 1s ease 0.6s both;
 }
 
 .btn-hero {
@@ -92,7 +89,6 @@ html {
     font-weight: 600;
     border-radius: 50px;
     transition: all 0.3s ease;
-    animation: fadeInUp 1s ease 0.9s both;
 }
 
 .btn-hero:hover {
@@ -398,6 +394,308 @@ section {
     margin-bottom: 0;
 }
 
+/* Reviews Section */
+.reviews {
+    background: #f8f9fa;
+}
+
+.google-reviews {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.google-reviews[hidden],
+.btn-review[hidden] {
+    display: none;
+}
+
+.google-reviews gmp-place-details {
+    width: 100%;
+}
+
+.reviews-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.btn-review {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-review-primary {
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+    color: white;
+}
+
+.btn-review-primary:hover {
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(139, 21, 56, 0.35);
+}
+
+.btn-review-secondary {
+    background: white;
+    color: #8B1538;
+    border: 2px solid #8B1538;
+}
+
+.btn-review-secondary:hover {
+    background: #8B1538;
+    color: white;
+}
+
+.btn-review-secondary {
+    cursor: pointer;
+}
+
+/* Pricing */
+.pricing {
+    background: white;
+}
+
+.table-wrap {
+    max-width: 860px;
+    margin: 0 auto 1.5rem;
+    overflow-x: auto;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e6e6e6;
+    text-align: left;
+}
+
+.price-table thead th {
+    color: #5c636a;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.price-table tbody th {
+    font-weight: 600;
+}
+
+.price-table a,
+.pricing-note a,
+.subpage a,
+.about-text a {
+    color: #8B1538;
+}
+
+.price-table .price-cell {
+    color: #8B1538;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pricing-note {
+    text-align: center;
+    margin: 0;
+}
+
+.car-more {
+    display: block;
+    text-align: center;
+    margin-top: 0.75rem;
+    color: #8B1538;
+    font-weight: 600;
+}
+
+.terms {
+    background: #f8f9fa;
+}
+
+.terms + .reviews {
+    background: white;
+}
+
+.terms + .reviews + .faq {
+    background: #f8f9fa;
+}
+
+.terms + .reviews + .faq .faq-item {
+    background: white;
+}
+
+.terms + .reviews + .faq + .location {
+    background: white;
+}
+
+.subhero-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+}
+
+.subhero-facts a {
+    color: white;
+}
+
+/* Service pages */
+.subhero {
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+    color: white;
+    padding: 5.5rem 0 3.5rem;
+}
+
+.subhero .container,
+.subpage .container {
+    max-width: 860px;
+}
+
+.subhero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+.subhero p {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.breadcrumbs {
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    color: white;
+}
+
+.subhero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.btn-sub-light {
+    background: white;
+    color: #8B1538;
+}
+
+.btn-sub-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-sub-outline:hover {
+    background: white;
+    color: #8B1538;
+}
+
+.subpage {
+    background: white;
+    padding: 3rem 0 4rem;
+}
+
+.subpage h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+    scroll-margin-top: 1rem;
+}
+
+.subpage h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.car-image.sub-gallery {
+    height: 440px;
+    border-radius: 15px;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .subhero h1 {
+        font-size: 1.9rem;
+    }
+
+    .car-image.sub-gallery {
+        height: 270px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.92rem;
+    }
+}
+
+/* FAQ Section */
+.faq {
+    background: white;
+}
+
+.faq-item {
+    background: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.25rem 3.5rem 1.25rem 1.5rem;
+    font-weight: 600;
+    color: #333;
+    position: relative;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.5rem;
+    color: #8B1538;
+    transition: transform 0.3s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid #8B1538;
+    outline-offset: -2px;
+}
+
+.faq-item p {
+    padding: 0 1.5rem 1.25rem;
+    margin: 0;
+    color: #555;
+}
+
 /* Location Section */
 .location {
     background: #f8f9fa;
@@ -595,7 +893,26 @@ section {
     background: #1a1a1a;
     color: #999;
     padding: 1.5rem 0;
-    opacity: 0.7;
+}
+
+.footer-nap,
+.footer-links {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+}
+
+.footer-nap a,
+.footer-links a {
+    color: #f07a99;
 }
 
 .footer-bottom {
@@ -604,13 +921,13 @@ section {
 }
 
 .footer-bottom a {
-    color: #8B1538;
+    color: #f07a99;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .footer-bottom a:hover {
-    color: #B91E4A;
+    color: #ffa3bb;
 }
 
 /* Scroll to top button */
@@ -1147,12 +1464,12 @@ section {
 }
 
 .footer .privacy-link {
-    color: #8B1538 !important;
+    color: #f07a99 !important;
     text-decoration: none !important;
 }
 
 .footer .privacy-link:hover {
-    color: #B91E4A !important;
+    color: #ffa3bb !important;
     text-decoration: none !important;
 }
 
@@ -1385,4 +1702,9 @@ section {
     .car-info {
         padding: 1rem;
     }
+}
+
+/* Google reviews: keep the light look when the system uses dark mode */
+gmp-place-details {
+    color-scheme: light;
 }

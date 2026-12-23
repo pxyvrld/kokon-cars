@@ -64,6 +64,23 @@ The project includes:
 - ✅ Semantic HTML5 with proper heading hierarchy
 - ✅ Alt tags and width/height for images
 - ✅ Lazy loading
+- ✅ FAQ section + FAQPage schema, `llms.txt` for AI assistants, image sitemap
+
+## ⭐ Google reviews
+
+Google does not allow storing review content, so reviews are rendered live by the
+[Places UI Kit](https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview),
+after cookie consent or a click. Without a key the section only shows links to Google. Setup:
+
+1. Google Cloud: enable **Maps JavaScript API** and **Places UI Kit**, create an API key.
+2. Restrict the key to the websites `https://kokon-cars.pl/*` and to those two APIs (the key is public).
+3. Put it in `GOOGLE_MAPS_API_KEY` in `js/main.js`.
+
+## 🗂️ Service pages
+
+Static pages, each targeting a different vehicle type: `wynajem-busa-przemysl/`,
+`wynajem-aut-dostawczych-przemysl/`, `wynajem-przyczepki-przemysl/`, `auto-do-slubu-przemysl/`.
+When a price changes, update `index.html` (card, price table, JSON-LD, FAQ), the service page and `llms.txt`.
 
 ## 📞 Contact
 
@@ -79,4 +96,4 @@ The project includes:
 ---
 
 **Author**: [@pxyvrld](https://github.com/pxyvrld)  
-**Last updated**: June 2026
+**Last updated**: December 2026
