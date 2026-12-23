@@ -366,7 +366,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Opinie na żywo z Google (Places UI Kit). Regulamin Google zabrania zapisywania opinii
 // u siebie, dlatego ładuje je przeglądarka. Klucz jest publiczny, więc w Google Cloud
 // musi mieć ograniczenie do domeny kokon-cars.pl oraz do Maps JavaScript API i Places UI Kit.
-const GOOGLE_MAPS_API_KEY = '';
+const GOOGLE_MAPS_API_KEY = 'AIzaSyBT2cBVfyeSBPQqab0elzliBu14oWhAG8k';
 const GOOGLE_PLACE_ID = 'ChIJc8sMPfl5O0cRSPOqTZyvkic';
 
 document.addEventListener('DOMContentLoaded', function() {

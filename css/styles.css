@@ -1703,3 +1703,8 @@ section {
         padding: 1rem;
     }
 }
+
+/* Google reviews: keep the light look when the system uses dark mode */
+gmp-place-details {
+    color-scheme: light;
+}
