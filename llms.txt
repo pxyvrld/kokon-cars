@@ -14,16 +14,29 @@
 - Strona: https://kokon-cars.pl/
 - Google Maps (opinie): https://maps.app.goo.gl/xBqtV4747LQppiMw9
 
-## Flota i ceny (netto za dobę)
+## Flota i ceny (brutto za dobę, z VAT)
 
-- Lexus RX 450h: SUV, 5 miejsc, automat, benzyna/hybryda, rok 2022, duży bagażnik. Idealny na wesela i spotkania firmowe. 500 zł
-- Renault Trafic 8+1: bus 9-osobowy (8 pasażerów + kierowca), automat, diesel, rok 2025, hak, bardzo duży bagażnik. 260 zł
-- Skoda Octavia 4x4: 5 miejsc, automat, diesel, rok 2016, hak. 220 zł
-- Skoda Fabia 1.4: 5 miejsc, manual, benzyna, rok 2013, stan jak nowy, serwisowana na bieżąco. Idealna do miasta i na krótkie trasy. 120 zł
-- Renault Kangoo Maxi: auto dostawcze, manual, diesel, rok 2018, możliwy wynajem na godziny. 150 zł
-- Peugeot Partner: furgon, 3 miejsca, automat, 1.5 diesel, rok 2022. 230 zł
-- Ford Transit: furgon, 2 miejsca, manual, diesel, rok 2024. 250 zł
-- Przyczepka lekka: 2,5 m × 1,3 m. 50 zł
+- Lexus RX 450h: SUV, 5 miejsc, automat, benzyna/hybryda, rok 2022, duży bagażnik. Idealny na wesela i spotkania firmowe. 615 zł
+- Renault Trafic 8+1: bus 9-osobowy (8 pasażerów + kierowca), automat, diesel, rok 2025, hak, bardzo duży bagażnik. 320 zł
+- Skoda Octavia 4x4: 5 miejsc, automat, diesel, rok 2016, hak. 271 zł
+- Skoda Fabia 1.4: 5 miejsc, manual, benzyna, rok 2013, stan jak nowy, serwisowana na bieżąco. Idealna do miasta i na krótkie trasy. 148 zł
+- Renault Kangoo Maxi: auto dostawcze, manual, diesel, rok 2018, możliwy wynajem na godziny (50 zł za godzinę). 185 zł
+- Peugeot Partner: furgon, 3 miejsca, automat, 1.5 diesel, rok 2022. 283 zł
+- Ford Transit: furgon, 2 miejsca, manual, diesel, rok 2024. 308 zł
+- Przyczepka lekka: 2,5 m × 1,3 m. 62 zł
+
+## Warunki najmu
+
+- Kaucja: brak
+- Limit kilometrów: 380 km na dobę, większy przebieg ustalamy indywidualnie
+- Wiek kierowcy: od 18 lat
+- Wyjazd za granicę: tak, do krajów UE i na Ukrainę
+- Odbiór: ul. Lwowska 62, pon.–pt. 8:00–16:00
+- Podstawienie auta: tak, pod wskazany adres, np. na dworzec
+- Zwrot w weekend: tak, po umówieniu
+- Dłuższy wynajem: zniżki od 4 dni
+- Ubezpieczenie: pełne AC/OC i assistance 24/7 w cenie
+- Pozostałe szczegóły: indywidualnie w siedzibie firmy
 
 ## Podstrony
 
@@ -34,8 +47,8 @@
 
 ## Najczęstsze pytania
 
-- Ile kosztuje wypożyczenie samochodu na dobę w Przemyślu? Najtańszy samochód osobowy, Skoda Fabia, kosztuje 120 zł netto za dobę. Skoda Octavia 4x4 kosztuje 220 zł, a Lexus RX 450h 500 zł netto. Ubezpieczenie AC/OC jest w cenie.
-- Ile kosztuje wynajem busa 9-osobowego w Przemyślu? Renault Trafic 8+1 kosztuje 260 zł netto za dobę.
+- Ile kosztuje wypożyczenie samochodu na dobę w Przemyślu? Najtańszy samochód osobowy, Skoda Fabia, kosztuje 148 zł brutto za dobę. Skoda Octavia 4x4 kosztuje 271 zł, a Lexus RX 450h 615 zł brutto. Ubezpieczenie AC/OC jest w cenie.
+- Ile kosztuje wynajem busa 9-osobowego w Przemyślu? Renault Trafic 8+1 kosztuje 320 zł brutto za dobę.
 - Czy ubezpieczenie jest w cenie? Tak, pełne AC/OC i assistance 24/7.
 - Czy można wynająć auto na kilka godzin? Tak, Renault Kangoo można wypożyczyć na godziny.
 - Jak zarezerwować? Telefonicznie (+48 502 212 479) lub przez WhatsApp.

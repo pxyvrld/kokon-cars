@@ -517,6 +517,40 @@ section {
     font-weight: 600;
 }
 
+.terms {
+    background: #f8f9fa;
+}
+
+.terms + .reviews {
+    background: white;
+}
+
+.terms + .reviews + .faq {
+    background: #f8f9fa;
+}
+
+.terms + .reviews + .faq .faq-item {
+    background: white;
+}
+
+.terms + .reviews + .faq + .location {
+    background: white;
+}
+
+.subhero-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0;
+    margin: 1.25rem 0 0;
+    font-weight: 600;
+}
+
+.subhero-facts a {
+    color: white;
+}
+
 /* Service pages */
 .subhero {
     background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
