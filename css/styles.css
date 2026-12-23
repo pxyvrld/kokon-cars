@@ -403,141 +403,18 @@ section {
     background: #f8f9fa;
 }
 
-.reviews-summary {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: -2rem 0 3rem;
+.google-reviews {
+    max-width: 720px;
+    margin: 0 auto;
 }
 
-.reviews-summary[hidden] {
+.google-reviews[hidden],
+.btn-review[hidden] {
     display: none;
 }
 
-.reviews-score {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: #333;
-    line-height: 1;
-}
-
-.reviews-summary-stars {
-    font-size: 1.6rem;
-}
-
-.reviews-count {
-    color: #666;
-}
-
-.reviews-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem;
-}
-
-.reviews-grid:empty {
-    display: none;
-}
-
-.review-card {
-    background: white;
-    border-radius: 20px;
-    padding: 1.75rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.review-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-}
-
-.review-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.review-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
-    color: white;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.review-meta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    flex: 1;
-}
-
-.review-author {
-    font-weight: 600;
-    color: #333;
-    text-decoration: none;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-a.review-author:hover {
-    color: #8B1538;
-}
-
-.review-date {
-    font-size: 0.85rem;
-    color: #6c757d;
-}
-
-.review-google {
-    color: #888;
-    font-size: 1.1rem;
-}
-
-.review-stars {
-    color: #f5b301;
-    font-size: 1.15rem;
-    letter-spacing: 2px;
-}
-
-.review-text {
-    color: #555;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 5;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.review-card.expanded .review-text {
-    -webkit-line-clamp: unset;
-    display: block;
-}
-
-.review-more {
-    align-self: flex-start;
-    background: none;
-    border: none;
-    padding: 0;
-    color: #8B1538;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.review-more:hover {
-    text-decoration: underline;
+.google-reviews gmp-place-details {
+    width: 100%;
 }
 
 .reviews-actions {
@@ -581,11 +458,160 @@ a.review-author:hover {
     color: white;
 }
 
-.reviews-attribution {
-    text-align: center;
+.btn-review-secondary {
+    cursor: pointer;
+}
+
+/* Pricing */
+.pricing {
+    background: white;
+}
+
+.table-wrap {
+    max-width: 860px;
+    margin: 0 auto 1.5rem;
+    overflow-x: auto;
+}
+
+.price-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.price-table th,
+.price-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #e6e6e6;
+    text-align: left;
+}
+
+.price-table thead th {
     color: #5c636a;
-    font-size: 0.8rem;
-    margin: 1.5rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.price-table tbody th {
+    font-weight: 600;
+}
+
+.price-table a,
+.pricing-note a,
+.subpage a,
+.about-text a {
+    color: #8B1538;
+}
+
+.price-table .price-cell {
+    color: #8B1538;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pricing-note {
+    text-align: center;
+    margin: 0;
+}
+
+.car-more {
+    display: block;
+    text-align: center;
+    margin-top: 0.75rem;
+    color: #8B1538;
+    font-weight: 600;
+}
+
+/* Service pages */
+.subhero {
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+    color: white;
+    padding: 5.5rem 0 3.5rem;
+}
+
+.subhero .container,
+.subpage .container {
+    max-width: 860px;
+}
+
+.subhero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin: 1rem 0;
+}
+
+.subhero p {
+    font-size: 1.15rem;
+    margin: 0;
+}
+
+.breadcrumbs {
+    font-size: 0.9rem;
+}
+
+.breadcrumbs a {
+    color: white;
+}
+
+.subhero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.btn-sub-light {
+    background: white;
+    color: #8B1538;
+}
+
+.btn-sub-outline {
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-sub-outline:hover {
+    background: white;
+    color: #8B1538;
+}
+
+.subpage {
+    background: white;
+    padding: 3rem 0 4rem;
+}
+
+.subpage h2 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 2.5rem 0 1rem;
+    scroll-margin-top: 1rem;
+}
+
+.subpage h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+}
+
+.car-image.sub-gallery {
+    height: 440px;
+    border-radius: 15px;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .subhero h1 {
+        font-size: 1.9rem;
+    }
+
+    .car-image.sub-gallery {
+        height: 270px;
+    }
+
+    .price-table th,
+    .price-table td {
+        padding: 0.7rem 0.5rem;
+        font-size: 0.92rem;
+    }
 }
 
 /* FAQ Section */
@@ -638,16 +664,6 @@ a.review-author:hover {
     padding: 0 1.5rem 1.25rem;
     margin: 0;
     color: #555;
-}
-
-@media (max-width: 768px) {
-    .reviews-summary {
-        margin-top: -1.5rem;
-    }
-
-    .reviews-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Location Section */
@@ -847,6 +863,26 @@ a.review-author:hover {
     background: #1a1a1a;
     color: #999;
     padding: 1.5rem 0;
+}
+
+.footer-nap,
+.footer-links {
+    text-align: center;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.25rem;
+}
+
+.footer-nap a,
+.footer-links a {
+    color: #f07a99;
 }
 
 .footer-bottom {

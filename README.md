@@ -68,14 +68,19 @@ The project includes:
 
 ## ⭐ Google reviews
 
-The reviews section reads `data/reviews.json`, refreshed daily by `.github/workflows/reviews.yml`
-(Google Places API (New), max 5 reviews returned by Google). Setup:
+Google does not allow storing review content, so reviews are rendered live by the
+[Places UI Kit](https://developers.google.com/maps/documentation/javascript/places-ui-kit/overview),
+after cookie consent or a click. Without a key the section only shows links to Google. Setup:
 
-1. Google Cloud: enable **Places API (New)** and create an API key restricted to that API.
-2. Repo → Settings → Secrets and variables → Actions:
-   - secret `PLACES_API_KEY` = the API key
-   - variable `PLACE_ID` = the Kokon Cars Place ID (`ChIJ...`)
-3. Actions → "Aktualizacja opinii Google" → Run workflow.
+1. Google Cloud: enable **Maps JavaScript API** and **Places UI Kit**, create an API key.
+2. Restrict the key to the websites `https://kokon-cars.pl/*` and to those two APIs (the key is public).
+3. Put it in `GOOGLE_MAPS_API_KEY` in `js/main.js`.
+
+## 🗂️ Service pages
+
+Static pages, each targeting a different vehicle type: `wynajem-busa-przemysl/`,
+`wynajem-aut-dostawczych-przemysl/`, `wynajem-przyczepki-przemysl/`, `auto-do-slubu-przemysl/`.
+When a price changes, update `index.html` (card, price table, JSON-LD, FAQ), the service page and `llms.txt`.
 
 ## 📞 Contact
 
