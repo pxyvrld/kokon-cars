@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function() {
         imgs.forEach(function(img, index) {
             img.setAttribute('tabindex', '0');
             img.setAttribute('role', 'button');
-            img.setAttribute('aria-label', 'Powiększ zdjęcie');
+            img.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Enlarge photo' : 'Powiększ zdjęcie');
 
             function trigger(e) {
                 e.stopPropagation();
@@ -417,7 +417,7 @@ document.addEventListener('DOMContentLoaded', function() {
             v: 'weekly',
             loading: 'async',
             libraries: 'places',
-            language: 'pl',
+            language: document.documentElement.lang,
             region: 'PL',
             callback: 'initKokonReviews'
         });

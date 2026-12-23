@@ -80,7 +80,9 @@ after cookie consent or a click. Without a key the section only shows links to G
 
 Static pages, each targeting a different vehicle type: `wynajem-busa-przemysl/`,
 `wynajem-aut-dostawczych-przemysl/`, `wynajem-przyczepki-przemysl/`, `auto-do-slubu-przemysl/`.
-When a price changes, update `index.html` (card, price table, JSON-LD, FAQ), the service page and `llms.txt`.
+When a price changes, update `index.html` (card, price table, JSON-LD, FAQ), `en/index.html`, the service page and `llms.txt`.
+
+`en/` is the English version of the homepage, linked with `hreflang`. Keep its prices and terms in step with the Polish page.
 
 ## 📞 Contact
 
