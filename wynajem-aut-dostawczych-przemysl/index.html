@@ -34,7 +34,7 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     </noscript>
-    <link href="/css/styles.css" rel="stylesheet">
+    <link href="/css/styles.css?v=20261228" rel="stylesheet">
 
     <script type="application/ld+json">
 {
@@ -169,26 +169,37 @@
     <main id="main">
     <header class="subhero">
         <div class="container">
-            <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Wypożyczalnia samochodów Przemyśl</a> <span aria-hidden="true">›</span> <span aria-current="page">Auta dostawcze</span></nav>
-            <h1>Wynajem aut dostawczych w Przemyślu</h1>
-            <p>Trzy furgony do wyboru: od Renault Kangoo za 185 zł po Forda Transita za 260 zł brutto za dobę. Kangoo wynajmiesz też na godziny, za 50 zł za godzinę.</p>
-            <ul class="subhero-facts"><li>Bez kaucji</li><li>380 km na dobę</li><li>Od 18 lat</li><li><a href="/#warunki">Warunki najmu</a></li></ul>
-            <div class="subhero-actions">
-                <a href="tel:+48502212479" class="btn-review btn-sub-light"><i class="fas fa-phone" aria-hidden="true"></i> 502 212 479</a>
-                <a href="https://wa.me/48502212479?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zarezerwowa%C4%87%3A%20auto%20dostawcze%20w%20terminie%20od%20%28data%29%20do%20%28data%29" class="btn-review btn-sub-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            <div class="subhero-text">
+                <nav class="breadcrumbs" aria-label="Okruszki"><a href="/">Wypożyczalnia samochodów Przemyśl</a> <span aria-hidden="true">›</span> <span aria-current="page">Auta dostawcze</span></nav>
+                <h1>Wynajem aut dostawczych w Przemyślu</h1>
+                <p>Trzy furgony do wyboru: od Renault Kangoo za 185 zł po Forda Transita za 260 zł brutto za dobę. Kangoo wynajmiesz też na godziny, za 50 zł za godzinę.</p>
+                <ul class="subhero-facts"><li><i class="fas fa-check" aria-hidden="true"></i> Bez kaucji</li><li><i class="fas fa-road" aria-hidden="true"></i> 380 km na dobę</li><li><i class="fas fa-id-card" aria-hidden="true"></i> Od 18 lat</li><li><a href="/#warunki">Warunki najmu</a></li></ul>
+                <div class="subhero-actions">
+                    <a href="tel:+48502212479" class="btn-review btn-sub-light"><i class="fas fa-phone" aria-hidden="true"></i> 502 212 479</a>
+                    <a href="https://wa.me/48502212479?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zarezerwowa%C4%87%3A%20auto%20dostawcze%20w%20terminie%20od%20%28data%29%20do%20%28data%29" class="btn-review btn-sub-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="subhero-photo">
+                <img src="/img/ui/auta-dostawcze.webp" alt="Ford Transit i Renault Kangoo, auta dostawcze do wynajęcia" width="1036" height="610" fetchpriority="high">
+                <p class="price-badge"><strong>od 185 zł</strong> brutto za dobę</p>
             </div>
         </div>
     </header>
     <article class="subpage">
-        <div class="container">
-<h2>Które auto dostawcze wybrać?</h2>
-<div class="table-wrap"><table class="price-table"><thead><tr><th scope="col">Pojazd</th><th scope="col">Miejsca</th><th scope="col">Skrzynia</th><th scope="col">Brutto/doba</th></tr></thead><tbody>
+<section class="sub-section">
+<div class="container">
+<h2 class="sub-title">Które auto dostawcze wybrać?</h2>
+<div class="table-wrap"><table class="price-table"><thead><tr><th scope="col">Pojazd</th><th scope="col">Miejsca</th><th scope="col">Skrzynia</th><th scope="col">Brutto/<wbr>doba</th></tr></thead><tbody>
 <tr><th scope="row"><a href="#kangoo">Renault Kangoo Maxi</a></th><td>2</td><td>manualna</td><td class="price-cell">185 zł</td></tr>
 <tr><th scope="row"><a href="#partner">Peugeot Partner</a></th><td>3</td><td>automat</td><td class="price-cell">260 zł</td></tr>
 <tr><th scope="row"><a href="#transit">Ford Transit</a></th><td>2</td><td>manualna</td><td class="price-cell">260 zł</td></tr>
 </tbody></table></div>
-<p>W skrócie: Kangoo na szybki kurs po mieście, Partner, gdy jadą trzy osoby albo wolisz automat, a Transit na przeprowadzkę i duże gabaryty. Pełne ubezpieczenie AC/OC i assistance 24/7 są w cenie każdego z nich.</p>
-<h2 id="kangoo">Renault Kangoo Maxi: także na godziny</h2>
+<p class="sub-note">W skrócie: Kangoo na szybki kurs po mieście, Partner, gdy jadą trzy osoby albo wolisz automat, a Transit na przeprowadzkę i duże gabaryty. Pełne ubezpieczenie AC/OC i assistance 24/7 są w cenie każdego z nich.</p>
+</div>
+</section>
+<section class="sub-section sub-alt">
+<div class="container">
+<div class="vehicle-row" id="kangoo">
 <div class="car-image sub-gallery">
 <div id="kangooCarousel" class="carousel slide" data-bs-interval="false">
                                 <div class="carousel-inner">
@@ -218,8 +229,14 @@
                                 </button>
                             </div>
 </div>
+<div class="vehicle-text">
+<h2>Renault Kangoo Maxi: także na godziny</h2>
 <p>Diesel z 2018 roku z przedłużoną przestrzenią ładunkową (wersja Maxi). Najtańsze auto dostawcze w naszej ofercie i jedyne, które wypożyczysz na godziny: 50 zł za godzinę. Dobrze się sprawdza przy odbiorze mebli ze sklepu, przewozie pralki czy dostawach po Przemyślu.</p>
-<h2 id="partner">Peugeot Partner: automat i trzy miejsca</h2>
+<ul class="spec-chips"><li>2 miejsca</li><li>Skrzynia manualna</li><li>Diesel, 2018 r.</li><li>50 zł za godzinę</li></ul>
+<p class="vehicle-price"><strong>185 zł</strong> brutto za dobę</p>
+</div>
+</div>
+<div class="vehicle-row" id="partner">
 <div class="car-image sub-gallery">
 <div id="peugeotCarousel" class="carousel slide" data-bs-interval="false">
                                 <div class="carousel-inner">
@@ -243,16 +260,22 @@
                                 </button>
                             </div>
 </div>
+<div class="vehicle-text">
+<h2>Peugeot Partner: automat i trzy miejsca</h2>
 <p>Furgon z 2022 roku z silnikiem 1.5 diesel i automatyczną skrzynią. Trzy miejsca z przodu przydają się, gdy do rozładunku jedzie więcej osób.</p>
-<h2 id="transit">Ford Transit: największy furgon w ofercie</h2>
+<ul class="spec-chips"><li>3 miejsca</li><li>Skrzynia automatyczna</li><li>1.5 diesel, 2022 r.</li></ul>
+<p class="vehicle-price"><strong>260 zł</strong> brutto za dobę</p>
+</div>
+</div>
+<div class="vehicle-row" id="transit">
 <div class="car-image sub-gallery">
 <div id="fordCarousel" class="carousel slide" data-bs-interval="false">
                                 <div class="carousel-inner">
                                     <div class="carousel-item active">
-                                        <img src="/img/cars/ford-1.jpeg" class="d-block w-100 h-100" alt="Ford Transit, duży furgon na wynajem w Przemyślu – zdjęcie 1" loading="eager">
+                                        <img src="/img/cars/ford-2.jpeg" class="d-block w-100 h-100" alt="Ford Transit, duży furgon na wynajem w Przemyślu – zdjęcie 1" loading="eager">
                                     </div>
                                     <div class="carousel-item">
-                                        <img src="/img/cars/ford-2.jpeg" class="d-block w-100 h-100" alt="Ford Transit, duży furgon na wynajem w Przemyślu – zdjęcie 2" loading="lazy">
+                                        <img src="/img/cars/ford-1.jpeg" class="d-block w-100 h-100" alt="Ford Transit, duży furgon na wynajem w Przemyślu – zdjęcie 2" loading="lazy">
                                     </div>
                                     <div class="carousel-item">
                                         <img src="/img/cars/ford-3.jpeg" class="d-block w-100 h-100" alt="Ford Transit, duży furgon na wynajem w Przemyślu – zdjęcie 3" loading="lazy">
@@ -268,15 +291,69 @@
                                 </button>
                             </div>
 </div>
+<div class="vehicle-text">
+<h2>Ford Transit: największy furgon w ofercie</h2>
 <p>Diesel z 2024 roku, manualna skrzynia, dwa miejsca. Wybierz go na przeprowadzkę, materiały budowlane i większe dostawy, gdy mniejszym autem trzeba by jechać kilka razy.</p>
-<h2>Najczęstsze pytania</h2>
-<h3>Czy można wynająć auto dostawcze na kilka godzin?</h3>
+<ul class="spec-chips"><li>2 miejsca</li><li>Skrzynia manualna</li><li>Diesel, 2024 r.</li></ul>
+<p class="vehicle-price"><strong>260 zł</strong> brutto za dobę</p>
+</div>
+</div>
+</div>
+</section>
+<section class="sub-section">
+<div class="container">
+<h2 class="sub-title">Najczęstsze pytania</h2>
+<div class="faq-list">
+<details class="faq-item" open>
+<summary>Czy można wynająć auto dostawcze na kilka godzin?</summary>
 <p>Tak, na godziny wynajmujemy Renault Kangoo, za 50 zł za godzinę. Przy wynajmie od 4 godzin bardziej opłaca się cała doba za 185 zł. O wolny termin zapytaj pod numerem <a href="tel:+48502212479">+48 502 212 479</a>.</p>
-<h3>Skąd odbiera się auto?</h3>
+</details>
+<details class="faq-item">
+<summary>Skąd odbiera się auto?</summary>
 <p>Z ul. Lwowskiej 62 (lokal K2) w Przemyślu, od poniedziałku do piątku w godzinach 8:00–16:00. Bezpłatnie podstawimy też auto pod wskazany adres w Przemyślu.</p>
-<h3>Mam mało rzeczy. Czy wystarczy przyczepka?</h3>
+</details>
+<details class="faq-item">
+<summary>Mam mało rzeczy. Czy wystarczy przyczepka?</summary>
 <p>Często tak. <a href="/wynajem-przyczepki-przemysl/">Lekka przyczepka 2,5 × 1,3 m</a> kosztuje 50 zł brutto za dobę, ale potrzebujesz auta z hakiem.</p>
-        </div>
+</details>
+</div>
+</div>
+</section>
+<section class="sub-section sub-alt">
+<div class="container">
+<h2 class="sub-title">Zobacz też</h2>
+<div class="offer-grid offer-three">
+<a class="offer-card" href="/wynajem-busa-przemysl/">
+    <span class="offer-photo"><img src="/img/ui/renault-trafic.webp" alt="" width="881" height="636" loading="lazy"></span>
+    <strong class="offer-name">Bus 9-osobowy</strong>
+    <span class="offer-text">Wyjazd w grupie, dowóz gości, delegacja</span>
+    <span class="offer-price">320 zł za dobę <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+</a>
+<a class="offer-card" href="/wynajem-przyczepki-przemysl/">
+    <span class="offer-photo"><img src="/img/ui/przyczepka.webp" alt="" width="900" height="481" loading="lazy"></span>
+    <strong class="offer-name">Przyczepka lekka</strong>
+    <span class="offer-text">Remont, meble, sprzęt na wyjazd</span>
+    <span class="offer-price">50 zł za dobę <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+</a>
+<a class="offer-card" href="/auto-do-slubu-przemysl/">
+    <span class="offer-photo"><img src="/img/ui/lexus-rx.webp" alt="" width="806" height="692" loading="lazy"></span>
+    <strong class="offer-name">Lexus do ślubu</strong>
+    <span class="offer-text">Ślub, wesele, ważne spotkanie</span>
+    <span class="offer-price">600 zł za dobę <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+</a>
+</div>
+</div>
+</section>
+<section class="sub-cta">
+<div class="container">
+<h2>Zarezerwuj auto dostawcze</h2>
+<p>Zadzwoń pod <a href="tel:+48502212479">+48 502 212 479</a>, codziennie 7:00–19:00, albo napisz na WhatsApp i podaj termin.</p>
+<div class="subhero-actions">
+<a href="tel:+48502212479" class="btn-review btn-sub-light"><i class="fas fa-phone" aria-hidden="true"></i> 502 212 479</a>
+<a href="https://wa.me/48502212479?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zarezerwowa%C4%87%3A%20auto%20dostawcze%20w%20terminie%20od%20%28data%29%20do%20%28data%29" class="btn-review btn-sub-outline" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+</div>
+</div>
+</section>
     </article>
     </main>
 
@@ -300,6 +377,12 @@
             </div>
         </div>
     </footer>
+
+    <!-- Call and WhatsApp bar (phones) -->
+    <div class="call-bar">
+        <a href="tel:+48502212479"><i class="fas fa-phone" aria-hidden="true"></i> Zadzwoń</a>
+        <a href="https://wa.me/48502212479?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20zarezerwowa%C4%87%3A%20auto%20dostawcze%20w%20terminie%20od%20%28data%29%20do%20%28data%29" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </div>
 
     <!-- Scroll to top button -->
     <button class="scroll-top" aria-label="Przewiń do góry">

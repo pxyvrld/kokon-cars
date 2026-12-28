@@ -25,7 +25,7 @@ html {
 .hero {
     background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
     color: white;
-    padding: 100px 0;
+    padding: 60px 0 40px;
     position: relative;
     overflow: hidden;
     min-height: 100vh;
@@ -59,7 +59,7 @@ html {
 }
 
 .logo-image {
-    height: 300px;
+    height: 230px;
     width: auto;
     filter: drop-shadow(0 5px 15px rgba(0,0,0,0.3));
     transition: transform 0.3s ease;
@@ -98,14 +98,14 @@ html {
 
 /* Sections */
 section {
-    padding: 100px 0;
+    padding: 80px 0;
     overflow-x: hidden;
     max-width: 100vw;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 4rem;
+    margin-bottom: 3rem;
 }
 
 .section-title h2 {
@@ -120,6 +120,28 @@ section {
     color: #666;
     max-width: 600px;
     margin: 0 auto;
+}
+
+.section-title h2,
+.section-title p,
+.sub-title,
+.subhero h1 {
+    text-wrap: balance;
+}
+
+.section-title h2::after,
+.sub-title::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin: 0.9rem auto 0;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8B1538, #B91E4A);
+}
+
+.contact .section-title h2::after {
+    background: rgba(255, 255, 255, 0.6);
 }
 
 /* Brands Section */
@@ -503,6 +525,9 @@ section {
     max-width: 860px;
     margin: 0 auto 1.5rem;
     overflow-x: auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
 }
 
 .price-table {
@@ -532,6 +557,11 @@ section {
 .subpage a,
 .about-text a {
     color: #8B1538;
+}
+
+.price-table tbody tr:last-child th,
+.price-table tbody tr:last-child td {
+    border-bottom: none;
 }
 
 .price-table .price-cell {
@@ -573,39 +603,133 @@ section {
     background: white;
 }
 
-.subhero-facts {
-    list-style: none;
+/* Offer tiles (homepage shortcuts and "Zobacz też") */
+.offers {
+    background: white;
+}
+
+.offer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.offer-three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.offer-card,
+.subpage a.offer-card {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    padding: 0;
-    margin: 1.25rem 0 0;
+    flex-direction: column;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    color: #333;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.offer-card:focus-visible {
+    outline: 3px solid #8B1538;
+    outline-offset: 3px;
+}
+
+.offer-photo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 170px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+}
+
+.offer-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover .offer-photo img {
+    transform: scale(1.06);
+}
+
+.offer-name {
+    padding: 0 1.25rem;
+    font-size: 1.2rem;
     font-weight: 600;
 }
 
-.subhero-facts a {
+.offer-text {
+    flex: 1;
+    padding: 0.25rem 1.25rem 0.75rem;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.offer-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 1.25rem;
+    padding: 0.85rem 0 1.1rem;
+    border-top: 1px solid #eee;
+    color: #8B1538;
+    font-weight: 700;
+}
+
+/* Homepage hero */
+.hero-cars {
+    display: block;
+    width: 100%;
+    max-width: 760px;
+    height: auto;
+    margin: 2rem auto 0;
+}
+
+.btn-hero-outline {
+    background: transparent;
     color: white;
+    border: 2px solid white;
+    padding: 13px 28px;
+}
+
+.btn-hero-outline:hover {
+    background: white;
+    color: #8B1538;
 }
 
 /* Service pages */
 .subhero {
     background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
     color: white;
-    padding: 5.5rem 0 3.5rem;
+    padding: 5rem 0 3.5rem;
+    overflow: hidden;
 }
 
-.subhero .container,
-.subpage .container {
-    max-width: 860px;
+.subhero .container {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 3rem;
 }
 
 .subhero h1 {
-    font-size: 2.4rem;
+    font-size: 2.6rem;
     font-weight: 700;
+    line-height: 1.2;
     margin: 1rem 0;
 }
 
-.subhero p {
+.subhero-text > p {
     font-size: 1.15rem;
     margin: 0;
 }
@@ -615,6 +739,32 @@ section {
 }
 
 .breadcrumbs a {
+    color: white;
+}
+
+.subhero-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.subhero-facts li {
+    padding: 0.4rem 0.95rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50px;
+    background: rgba(255,255,255,0.12);
+}
+
+.subhero-facts i {
+    margin-right: 0.35rem;
+}
+
+.subhero-facts a {
     color: white;
 }
 
@@ -630,6 +780,12 @@ section {
     color: #8B1538;
 }
 
+.btn-sub-light:hover {
+    color: #8B1538;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
 .btn-sub-outline {
     border: 2px solid white;
     color: white;
@@ -640,44 +796,454 @@ section {
     color: #8B1538;
 }
 
-.subpage {
+.subhero-photo {
+    text-align: center;
+}
+
+.subhero-photo img {
+    width: 100%;
+    max-width: 520px;
+    max-height: 380px;
+    height: auto;
+    object-fit: contain;
+}
+
+.price-badge {
+    display: inline-block;
+    margin: 1rem 0 0;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
     background: white;
-    padding: 3rem 0 4rem;
+    color: #333;
+}
+
+.price-badge strong {
+    color: #8B1538;
+    font-size: 1.4rem;
+}
+
+.sub-section {
+    padding: 4rem 0;
+    background: white;
+}
+
+.sub-alt {
+    background: #f8f9fa;
 }
 
 .subpage h2 {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 700;
-    margin: 2.5rem 0 1rem;
-    scroll-margin-top: 1rem;
+    margin: 0 0 1rem;
 }
 
-.subpage h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 1.5rem 0 0.5rem;
+.subpage h2.sub-title {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.sub-note {
+    max-width: 860px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.sub-top,
+.vehicle-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 2rem;
+}
+
+.sub-top > *,
+.vehicle-row > * {
+    min-width: 0;
 }
 
 .car-image.sub-gallery {
-    height: 440px;
-    border-radius: 15px;
-    margin-bottom: 1.25rem;
+    height: 100%;
+    min-height: 440px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.car-image.sub-gallery .carousel {
+    position: absolute;
+    inset: 0;
+}
+
+.spec-card,
+.info-card,
+.vehicle-text {
+    padding: 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.spec-card .table-wrap,
+.info-card .table-wrap {
+    margin-bottom: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.spec-card .price-table th,
+.spec-card .price-table td {
+    padding-left: 0;
+}
+
+.spec-card .table-wrap + p {
+    margin: 1rem 0 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.info-single {
+    grid-template-columns: minmax(0, 860px);
+    justify-content: center;
+}
+
+.info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 1.1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+    color: white;
+    font-size: 1.2rem;
+}
+
+.info-card > :last-child {
+    margin-bottom: 0;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    position: relative;
+    padding: 0.45rem 0 0.45rem 1.9rem;
+}
+
+.info-card li::before {
+    content: '\2713';
+    position: absolute;
+    left: 0.2rem;
+    color: #8B1538;
+    font-weight: 700;
+}
+
+.vehicle-row + .vehicle-row {
+    margin-top: 2.5rem;
+}
+
+.vehicle-row .sub-gallery {
+    min-height: 380px;
+}
+
+.vehicle-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.spec-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1.25rem;
+    padding: 0;
+}
+
+.spec-chips li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    background: #f7e9ed;
+    color: #8B1538;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.vehicle-price {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.vehicle-price strong {
+    color: #8B1538;
+    font-size: 1.6rem;
+}
+
+.subpage .faq-list {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.sub-cta {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #8B1538 0%, #B91E4A 100%);
+    color: white;
+    text-align: center;
+}
+
+.sub-cta h2 {
+    font-size: 2rem;
+}
+
+.sub-cta p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.sub-cta p a {
+    color: white;
+}
+
+.subpage .btn-sub-light {
+    color: #8B1538;
+}
+
+.subpage .btn-sub-outline {
+    color: white;
+}
+
+.subpage .btn-sub-outline:hover {
+    color: #8B1538;
+}
+
+.sub-cta .subhero-actions {
+    justify-content: center;
+}
+
+@media (min-width: 992px) {
+    .vehicle-row:nth-child(even) {
+        grid-template-columns: 1fr 1.25fr;
+    }
+
+    .vehicle-row:nth-child(even) .sub-gallery {
+        order: 2;
+    }
+}
+
+@media (max-width: 991px) {
+    .subhero .container,
+    .sub-top,
+    .vehicle-row {
+        grid-template-columns: 1fr;
+    }
+
+    .subhero .container {
+        gap: 2rem;
+    }
+
+    .offer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .car-image.sub-gallery,
+    .vehicle-row .sub-gallery {
+        height: 400px;
+        min-height: 0;
+    }
 }
 
 @media (max-width: 768px) {
+    .subhero {
+        padding: 5rem 0 2.5rem;
+    }
+
     .subhero h1 {
         font-size: 1.9rem;
     }
 
-    .car-image.sub-gallery {
+    .subhero-photo img {
+        max-width: 340px;
+    }
+
+    .sub-section,
+    .sub-cta {
+        padding: 2.75rem 0;
+    }
+
+    .subpage h2 {
+        font-size: 1.3rem;
+    }
+
+    .subpage h2.sub-title,
+    .sub-cta h2 {
+        font-size: 1.6rem;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .spec-card,
+    .info-card,
+    .vehicle-text {
+        padding: 1.5rem;
+    }
+
+    .car-image.sub-gallery,
+    .vehicle-row .sub-gallery {
         height: 270px;
+    }
+
+    .vehicle-row {
+        gap: 1rem;
     }
 
     .price-table th,
     .price-table td {
         padding: 0.7rem 0.5rem;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
     }
+}
+
+@media (max-width: 575px) {
+    .offer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}
+
+/* Compact tiles on phones: photo on the left, text on the right */
+@media (max-width: 575px) {
+    .offer-grid {
+        gap: 0.9rem;
+    }
+
+    .offer-card,
+    .subpage a.offer-card {
+        display: grid;
+        grid-template-columns: 38% 1fr;
+        grid-template-rows: auto 1fr auto;
+        border-radius: 15px;
+    }
+
+    .offer-photo {
+        grid-row: 1 / 4;
+        height: 100%;
+        min-height: 125px;
+        margin: 0;
+        padding: 0.6rem;
+    }
+
+    .offer-photo img {
+        height: auto;
+        max-height: 110px;
+    }
+
+    .offer-name {
+        padding: 0.8rem 1rem 0;
+        font-size: 1.05rem;
+    }
+
+    .offer-text {
+        padding: 0.1rem 1rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .offer-price {
+        margin: 0 1rem;
+        padding: 0.5rem 0 0.7rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .price-table th,
+    .price-table td {
+        padding: 0.6rem 0.3rem;
+        font-size: 0.8rem;
+    }
+
+    .price-table thead th {
+        font-size: 0.75rem;
+    }
+
+    .spec-card,
+    .info-card,
+    .vehicle-text {
+        padding: 1.25rem;
+    }
+}
+
+.nowrap {
+    white-space: nowrap;
+}
+
+/* Call and WhatsApp bar, phones only */
+.call-bar {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .call-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 900;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: white;
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+    }
+
+    .call-bar a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 46px;
+        border-radius: 50px;
+        background: #8B1538;
+        color: white;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .call-bar a + a {
+        background: #0f7a3d;
+    }
+
+    body .footer {
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    .call-bar ~ .scroll-top {
+        right: 15px;
+        bottom: calc(80px + env(safe-area-inset-bottom));
+    }
+}
+
+/* The bar already has these buttons, so the car photo fits on the first screen */
+@media (max-width: 768px) {
+    .subhero .subhero-actions,
+    .hero-actions a + a {
+        display: none;
+    }
+}
+
+.mobile-nav:not(.active) {
+    box-shadow: none;
 }
 
 /* FAQ Section */
@@ -868,6 +1434,7 @@ section {
     padding: 12px 24px;
     border-radius: 50px;
     font-weight: 600;
+    margin: 0.3rem;
     transition: all 0.3s ease;
     border: 1px solid rgba(255,255,255,0.3);
 }
@@ -1620,7 +2187,7 @@ section {
     }
 
     .logo-image {
-        height: 200px;
+        height: 170px;
     }
     
     .hero-title {
@@ -1635,8 +2202,16 @@ section {
         font-size: 2rem;
     }
 
+    section {
+        padding: 56px 0;
+    }
+
+    .section-title {
+        margin-bottom: 2rem;
+    }
+
     .fleet .row > [class*="col-"] {
-        margin-bottom: 4rem;
+        margin-bottom: 1.5rem;
     }
 
     .address-box {
@@ -1705,8 +2280,7 @@ section {
 
     .price {
         font-size: 1.6rem;
-        padding: 1.5rem;
-        border-bottom:2px solid #8B1538;
+        padding-bottom: 0;
     }
 
     .car-card:hover {
@@ -1762,9 +2336,9 @@ section {
 
 @media (max-width: 575px) {
     .fleet .row > [class*="col-"] {
-        margin-bottom: 7rem;
+        margin-bottom: 1rem;
     }
-    
+
     .car-info {
         padding: 1rem;
     }
