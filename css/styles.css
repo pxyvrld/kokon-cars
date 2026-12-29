@@ -359,7 +359,7 @@ section {
 }
 
 .car-image {
-    height: 250px;
+    height: 210px;
     overflow: hidden;
     position: relative;
     flex-shrink: 0;
@@ -404,7 +404,7 @@ section {
 }
 
 .car-info {
-    padding: 2rem;
+    padding: 1.4rem;
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -412,28 +412,42 @@ section {
 }
 
 .car-info h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 600;
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
     color: #333;
 }
 
 .car-features {
     list-style: none;
-    margin: 0 0 1.5rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 0.7rem 0.75rem;
+    margin: 0 0 1rem;
     padding: 0;
     flex: 1;
 }
 
 .car-features li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
+    min-width: 0;
+    font-size: 0.92rem;
+    line-height: 1.35;
 }
 
-.car-features li:last-child {
-    border-bottom: none;
+.car-features li > span:first-child {
+    display: block;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+/* the one-line highlight has no label, so it takes the full width */
+.car-features li > span:only-child {
+    font-size: 0.88rem;
+}
+
+.car-features li:has(> span:only-child) {
+    grid-column: 1 / -1;
 }
 
 .car-features li span strong {
@@ -442,7 +456,7 @@ section {
 }
 
 .price {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 700;
     color: #8B1538;
     text-align: center;
@@ -603,19 +617,11 @@ section {
     background: white;
 }
 
-/* Offer tiles (homepage shortcuts and "Zobacz też") */
-.offers {
-    background: white;
-}
-
+/* Offer tiles on service pages ("Zobacz też") */
 .offer-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
-}
-
-.offer-three {
-    grid-template-columns: repeat(3, 1fr);
 }
 
 .offer-card,
@@ -684,6 +690,15 @@ section {
     border-top: 1px solid #eee;
     color: #8B1538;
     font-weight: 700;
+}
+
+.offer-more {
+    margin: 2rem 0 0;
+    text-align: center;
+}
+
+.subpage a.btn-review-primary {
+    color: white;
 }
 
 /* Homepage hero */
@@ -2279,7 +2294,6 @@ section {
     }
 
     .price {
-        font-size: 1.6rem;
         padding-bottom: 0;
     }
 
